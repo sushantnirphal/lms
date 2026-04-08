@@ -66,54 +66,54 @@ public class PatronServiceImpl implements PatronService {
 
     }
 
-    @Override
-    public void borrowBook(String patronId, String bookId) {
-
-        if(!patron.containsKey(patronId)){
-            throw new RuntimeException("Patron with this ID does not exist");
-        }
-
-        Patron patron1 = patron.get(patronId);
-
-        Loan loan = new Loan(bookId , patronId, LocalDateTime.now(), null);
-        String loanId = idGenerator.generateLoanId();
-        loan.setId(loanId);
-        loans.put(loanId, loan);
-        patron1.addToLoanHistory(loan);
-        System.out.println("Book borrowed successfully: " + bookId + " by Patron: "+ patron1.getName());
-
-    }
-
-    @Override
-    public void returnBook(String patronId, String bookId) throws InvalidDataException {
-            if(!patron.containsKey(patronId)){
-                throw new InvalidDataException("Patron with this ID does not exist");
-            }
-
-            Patron patron1 = patron.get(patronId);
-            Loan activeLoan = null;
-
-            for(Loan loan : patron1.getLoanHistory()){
-                if(loan.getBookId().equals(bookId) && loan.getPatronId().equals(patronId)){
-                    activeLoan = loan;
-                    break;
-                }
-            }
-
-            if(activeLoan == null){
-                throw new InvalidDataException("No active loan found for this book and patron");
-            }
-
-            activeLoan.setReturnDate(LocalDateTime.now());
-            System.out.println("Book returned successfully: " + bookId + " by Patron: "+ patron1.getName());
-
-
-    }
-
-    @Override
-    public void reserveBook(String patronId, String bookId) {
-
-    }
+//    @Override
+//    public void borrowBook(String patronId, String bookId) {
+//
+//        if(!patron.containsKey(patronId)){
+//            throw new RuntimeException("Patron with this ID does not exist");
+//        }
+//
+//        Patron patron1 = patron.get(patronId);
+//
+//        Loan loan = new Loan(bookId , patronId, LocalDateTime.now(), null);
+//        String loanId = idGenerator.generateLoanId();
+//        loan.setLoanId(loanId);
+//        loans.put(loanId, loan);
+//        patron1.addToLoanHistory(loan);
+//        System.out.println("Book borrowed successfully: " + bookId + " by Patron: "+ patron1.getName());
+//
+//    }
+//
+//    @Override
+//    public void returnBook(String patronId, String bookId) throws InvalidDataException {
+//            if(!patron.containsKey(patronId)){
+//                throw new InvalidDataException("Patron with this ID does not exist");
+//            }
+//
+//            Patron patron1 = patron.get(patronId);
+//            Loan activeLoan = null;
+//
+//            for(Loan loan : patron1.getLoanHistory()){
+//                if(loan.getBookId().equals(bookId) && loan.getPatronId().equals(patronId)){
+//                    activeLoan = loan;
+//                    break;
+//                }
+//            }
+//
+//            if(activeLoan == null){
+//                throw new InvalidDataException("No active loan found for this book and patron");
+//            }
+//
+//            activeLoan.setReturnDate(LocalDateTime.now());
+//            System.out.println("Book returned successfully: " + bookId + " by Patron: "+ patron1.getName());
+//
+//
+//    }
+//
+//    @Override
+//    public void reserveBook(String patronId, String bookId) {
+//
+//    }
 
     @Override
     public List<Patron> getAllPatrons() {

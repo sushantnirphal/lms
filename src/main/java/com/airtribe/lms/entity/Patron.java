@@ -59,7 +59,7 @@ public class Patron {
     public List<Loan> getLoanHistory() {
         return new ArrayList<Loan>();
     }
-    public void addToLoanHistory(Loan loan) {
+    public void addToLoanHistory(String loan) {
         this.loanHistory.add(String.valueOf(loan));
     }
 

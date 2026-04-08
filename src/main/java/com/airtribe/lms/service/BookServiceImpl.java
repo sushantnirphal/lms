@@ -103,29 +103,35 @@ public class BookServiceImpl implements BookService {
     }
 
     @Override
-    public void issueBook(String bookId) {
+    public boolean isAvailable(String bookId) {
+
         if(!books.containsKey(bookId)){
             throw new BookNotFoundException("Book with this ID does not exist");
         }
-        Book book = books.get(bookId);
-        if(book.getStatus() == BookStatus.ISSUED){
-            throw new BookUnavailableException("Book is already issued");
-        }
-        book.setStatus(BookStatus.ISSUED);
-        System.out.println("Book issued successfully: " + book);
+
+         Book book = books.get(bookId);
+         if(book.getStatus() == BookStatus.AVAILABLE){
+             return true;
+         }
+
+
+        return false;
     }
 
     @Override
-    public void returnBook(String bookId) {
-        if(!books.containsKey(bookId)){
-            throw new BookNotFoundException("Book with this ID does not exist");
-        }
-        Book book = books.get(bookId);
-        if(book.getStatus() == BookStatus.AVAILABLE){
-            throw new BookUnavailableException("Book is not issued");
-        }
-        book.setStatus(BookStatus.AVAILABLE);
-        System.out.println("Book returned successfully: " + book);
-
+    public List<Book> getAvailableBooks() {
+        return books.values().stream()
+                    .filter(book -> book.getStatus() == BookStatus.AVAILABLE)
+                    .toList();
     }
+
+    @Override
+    public List<Book> getIssuedBooks() {
+
+        return books.values().stream()
+                    .filter(book -> book.getStatus() == BookStatus.ISSUED)
+                    .toList();
+    }
+
+
 }

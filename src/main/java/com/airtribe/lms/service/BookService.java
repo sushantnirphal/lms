@@ -20,7 +20,13 @@ public interface BookService {
 
     Object updateBook(Book book);
 
-    void issueBook(String bookId);
 
-    void returnBook(String bookId);
+
+    boolean isAvailable(String bookId);
+
+    List<Book> getAvailableBooks();
+
+    List<Book> getIssuedBooks();
+
+
 }

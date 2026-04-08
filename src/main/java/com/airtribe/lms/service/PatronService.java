@@ -13,11 +13,11 @@ public interface PatronService {
 
         void deletePatron(String  patronId);
 
-        void borrowBook(String patronId, String bookId);
-
-        void returnBook(String String, String bookId);
-
-        void reserveBook(String patronId, String bookId);
+//        void borrowBook(String patronId, String bookId);
+//
+//        void returnBook(String String, String bookId);
+//
+//        void reserveBook(String patronId, String bookId);
 
         List<Patron> getAllPatrons();
 }

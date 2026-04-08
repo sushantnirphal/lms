@@ -1,34 +1,32 @@
 package com.airtribe.lms.entity;
 
 import java.time.LocalDateTime;
-import java.util.Date;
 
 public class Loan {
 
-    private String id;
+    private String loanId;
     private String bookId;
     private String patronId;
 
-    private Date issueDate;
-    private Date dueDate;
-    private Date returnDate;
+    private LocalDateTime issueDate;
+    private LocalDateTime dueDate;
+    private LocalDateTime returnDate;
 
-    public Loan(String bookId, String patronId, Date issueDate, Date dueDate) {
+    public Loan(String bookId, String patronId, LocalDateTime issueDate, LocalDateTime dueDate) {
         this.bookId = bookId;
         this.patronId = patronId;
-        this.issueDate = new Date();
-        this.dueDate = dueDate;
+        this.issueDate =LocalDateTime.now();
+        this.dueDate = LocalDateTime.now().plusDays(14);
     }
 
-    public Loan(String bookId, String patronId, LocalDateTime now, Object dueDate) {
+
+
+    public String getLoanId() {
+        return loanId;
     }
 
-    public String getId() {
-        return id;
-    }
-
-    public void setId(String id) {
-        this.id = id;
+    public void setLoanId(String loanId) {
+        this.loanId = loanId;
     }
 
     public String getBookId() {
@@ -48,23 +46,23 @@ public class Loan {
         this.patronId = patronId;
     }
 
-    public Date getIssueDate() {
+    public LocalDateTime getIssueDate() {
         return issueDate;
     }
 
-    public void setIssueDate(Date issueDate) {
+    public void setIssueDate(LocalDateTime issueDate) {
         this.issueDate = issueDate;
     }
 
-    public Date getDueDate() {
+    public LocalDateTime getDueDate() {
         return dueDate;
     }
 
-    public void setDueDate(Date dueDate) {
+    public void setDueDate(LocalDateTime dueDate) {
         this.dueDate = dueDate;
     }
 
-    public Date getReturnDate() {
+    public LocalDateTime getReturnDate() {
         return returnDate;
     }
 
@@ -75,7 +73,7 @@ public class Loan {
     @Override
     public String toString() {
         return "Loan{" +
-                "id='" + id + '\'' +
+                "id='" + loanId + '\'' +
                 ", patronId='" + patronId + '\'' +
                 ", bookId='" + bookId + '\'' +
                 ", issueDate=" + issueDate +
