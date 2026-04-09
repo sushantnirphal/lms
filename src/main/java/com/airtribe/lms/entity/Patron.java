@@ -14,15 +14,24 @@ public class Patron {
     public Patron() {
     }
 
-    public Patron(String id , String name,String email, List<String> loanHistory, LocalDateTime registrationDate) {
-        this.id = id;
+    public Patron( String name,String email, List<String> loanHistory, LocalDateTime registrationDate) {
         this.name = name;
         this.email=email;
-        this.registrationDate = registrationDate;
+        this.registrationDate = LocalDateTime.now();
         this.loanHistory = loanHistory;
     }
 
     public Patron(Patron patron) {
+        this.id = patron.getId();
+        this.name = patron.getName();
+        this.email = patron.getEmail();
+        this.registrationDate = patron.getRegistrationDate();
+
+    }
+
+    public Patron(String name, String email) {
+        this.name = name;
+        this.email = email;
     }
 
     public String getId() {
