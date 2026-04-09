@@ -14,9 +14,7 @@ import static java.util.Date.*;
 
 public class PatronServiceImpl implements PatronService {
 
-    private Map<String, Patron> patron= new HashMap<>();
-    private Map<String, Loan> loans = new HashMap<>();
-
+    private Map<String, Patron> patrons= new HashMap<>();
     IdGenerator idGenerator = new IdGenerator();
 
     @Override
@@ -25,30 +23,34 @@ public class PatronServiceImpl implements PatronService {
         patron.setId(patronId);
         Validator.validatePatron(patron);
 
-        if(this.patron.containsKey(patron.getId())){
+        if(patrons.containsKey(patron.getId())){
             throw new RuntimeException("Patron with this ID already exists");
         }
-        this.patron.put(patron.getId(),new Patron(patron));
+        patrons.put(patron.getId(),new Patron(patron));
         System.out.println("Patron registered successfully: " + patron);
     }
 
     @Override
     public Patron getPatronById(String patronId) {
-        if(!patron.containsKey(patronId)){
+        if(!patrons.containsKey(patronId)){
             throw new RuntimeException("Patron with this ID does not exist");
         }
 
-        return patron.get(patronId);
+        return patrons.get(patronId);
+    }
 
+    @Override
+    public List<Patron> getAllPatrons() {
+        return new ArrayList<>(patrons.values());
     }
 
     @Override
     public Object updatePatronInfo(Patron patron) {
-        if(!this.patron.containsKey(patron.getId())){
+        if(!patrons.containsKey(patron.getId())){
             throw new RuntimeException("Patron with this ID does not exist");
         }
         Validator.validatePatron(patron);
-        this.patron.put(patron.getId(),new Patron(patron));
+        patrons.put(patron.getId(),new Patron(patron));
         System.out.println("Patron updated successfully: " + patron);
         return patron;
 
@@ -57,11 +59,11 @@ public class PatronServiceImpl implements PatronService {
     @Override
     public void deletePatron(String patronId) {
 
-        if(!patron.containsKey(patronId)){
+        if(!patrons.containsKey(patronId)){
             throw new RuntimeException("Patron with this ID does not exist");
         }
 
-        patron.remove(patronId);
+        patrons.remove(patronId);
         System.out.println("Patron deleted successfully: " + patronId);
 
     }
@@ -115,10 +117,7 @@ public class PatronServiceImpl implements PatronService {
 //
 //    }
 
-    @Override
-    public List<Patron> getAllPatrons() {
-        return new ArrayList<>(patron.values());
-    }
+
 
 
 

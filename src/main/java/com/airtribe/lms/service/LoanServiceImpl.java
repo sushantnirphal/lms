@@ -26,11 +26,6 @@ public class LoanServiceImpl implements LoanService {
 
 
 
-//    @Override
-//    public void issueBook(String bookId, String patronId) {
-//
-//    }
-
     @Override
     public Loan checkoutBook(String bookId, String patronId, int daysToLoan) throws InvalidDataException {
 
@@ -48,8 +43,6 @@ public class LoanServiceImpl implements LoanService {
         loan.setLoanId(loanId);
 
 
-
-
         book.setStatus(BookStatus.ISSUED);
         patron.addToLoanHistory(loan.getLoanId());
 
@@ -61,29 +54,52 @@ public class LoanServiceImpl implements LoanService {
 
     }
 
+//    @Override
+//    public void returnBook(String loanId) {
+//
+//        Loan loan = loans.get(loanId);
+//        if(loan == null){
+//            throw new RuntimeException("Loan with this ID does not exist");
+//        }
+//
+//        Book book = bookService.getBookById(loan.getBookId());
+//        book.setStatus(BookStatus.AVAILABLE);
+//
+//        loan.setReturnDate(LocalDateTime.now());
+//        System.out.println("Book returned successfully: " + loan);
+//        loans.put(loanId, loan);
+//
+//        Patron patron = patronService.getPatronById(loan.getPatronId());
+//        patron.addToLoanHistory(loan.getLoanId());
+//
+//        patronService.updatePatronInfo(patron);
+//
+//        bookService.addBook(book);
+//
+//        loans.remove(loanId);
+//    }
+
     @Override
     public void returnBook(String loanId) {
 
         Loan loan = loans.get(loanId);
-        if(loan == null){
+
+        if (loan == null) {
             throw new RuntimeException("Loan with this ID does not exist");
         }
+
+
+        if (loan.getReturnDate() != null) {
+            throw new RuntimeException("Book already returned");
+        }
+
+
+        loan.setReturnDate(LocalDateTime.now());
 
         Book book = bookService.getBookById(loan.getBookId());
         book.setStatus(BookStatus.AVAILABLE);
 
-        loan.setReturnDate(LocalDateTime.now());
         System.out.println("Book returned successfully: " + loan);
-        loans.put(loanId, loan);
-
-        Patron patron = patronService.getPatronById(loan.getPatronId());
-        patron.addToLoanHistory(loan.getLoanId());
-
-        patronService.updatePatronInfo(patron);
-
-        bookService.addBook(book);
-
-        loans.remove(loanId);
     }
 
     @Override
@@ -94,7 +110,7 @@ public class LoanServiceImpl implements LoanService {
 
             List<Loan>  result = new ArrayList<>();
 
-            for(Loan loan: result){
+            for(Loan loan: loans.values()){
                 if(loan.getPatronId().equals(patronId) && loan.getReturnDate() == null){
                     result.add(loan);
                 }
@@ -119,7 +135,7 @@ public class LoanServiceImpl implements LoanService {
 
          List<Loan> result = new ArrayList<>();
 
-         for(Loan loan: result){
+         for(Loan loan:loans.values()){
              if(loan.getPatronId().equals(patronId)){
                  result.add(loan);
              }

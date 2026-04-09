@@ -16,7 +16,7 @@ public class Validator {
             throw new InvalidDataException("Title cannot be empty");
         }
 
-        if (!book.getIsbn().matches("\\d{13}")) {
+        if (!book.getIsbn().matches("\\d{10}")) {
             throw new InvalidDataException("Invalid ISBN");
         }
 
@@ -39,7 +39,7 @@ public class Validator {
         if(patron.getName()== null || patron.getName().isEmpty()){
             throw  new InvalidDataException("Patron Name can not be empty");
         }
-        if (patron.getEmail() != null && !patron.getEmail().isEmpty()) {
+        if (patron.getEmail() == null && patron.getEmail().isEmpty()) {
             throw new InvalidDataException("Email cannot be empty");
         }
 
